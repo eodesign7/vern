@@ -1,0 +1,65 @@
+---
+title: API Reference
+description: Complete API reference for Vern
+---
+
+# API Reference
+
+## Hooks
+
+### `useVern()`
+
+Main hook for accessing Vern functionality.
+
+```tsx
+const { lang, setLang, currency, setCurrency, unit, setUnit, t } = useVern();
+```
+
+#### Returns
+
+- `lang` - Current language code (e.g., 'en', 'sk')
+- `setLang(lang)` - Function to change language
+- `currency` - Current currency (e.g., 'USD', 'EUR')
+- `setCurrency(currency)` - Function to change currency
+- `unit` - Current unit system (e.g., 'kg', 'lb')
+- `setUnit(unit)` - Function to change unit
+- `t(key)` - Translation function
+
+## Components
+
+### `<VernProvider>`
+
+Provider component that wraps your app.
+
+```tsx
+<VernProvider config={config}>
+  {children}
+</VernProvider>
+```
+
+#### Props
+
+- `config` (optional) - Configuration object for cloud sync
+  - `apiKey` - Your Vern API key
+  - `projectId` - Your project ID
+
+## Types
+
+### `Lang`
+
+```typescript
+type Lang = 'en' | 'sk' | 'de' | 'es';
+```
+
+### `Currency`
+
+```typescript
+type Currency = 'USD' | 'EUR';
+```
+
+### `Unit`
+
+```typescript
+type Unit = 'kg' | 'lb';
+```
+

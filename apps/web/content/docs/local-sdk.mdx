@@ -1,0 +1,54 @@
+---
+title: Local-first SDK
+description: Use Vern with local JSON translations
+---
+
+# Local-first SDK
+
+Vern's local-first SDK allows you to manage translations using JSON files, perfect for projects that don't need cloud sync.
+
+## Features
+
+- **JSON-based translations** - Simple, readable format
+- **Type-safe keys** - Autocomplete in your IDE
+- **SSR support** - Works with Next.js server components
+- **Hot reload** - See changes instantly during development
+- **Offline-ready** - Works without internet connection
+
+## Setup
+
+Create a `vern/locales` directory in your project:
+
+```
+your-project/
+  vern/
+    locales/
+      en.json
+      sk.json
+      de.json
+```
+
+## Translation Files
+
+Example `en.json`:
+
+```json
+{
+  "hello": "Hello",
+  "welcome": "Welcome to Vern",
+  "change_lang": "Change language"
+}
+```
+
+## Usage
+
+```tsx
+import { useVern } from 'vern';
+
+export default function Component() {
+  const { t } = useVern();
+  
+  return <h1>{t('welcome')}</h1>;
+}
+```
+

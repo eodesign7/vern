@@ -17,7 +17,7 @@ function detect(req: NextRequest): { lang: Lang; currency: Currency; unit: Unit 
   return { lang, currency, unit };
 }
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   // detect a nastav cookie-y bez redirectu
   const { lang, currency, unit } = detect(req);
   const res = NextResponse.next();

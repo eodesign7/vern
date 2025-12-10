@@ -1,0 +1,47 @@
+---
+title: Cloud Sync
+description: Real-time translation sync with Vern Cloud
+---
+
+# Cloud Sync
+
+Upgrade to Vern Cloud for real-time translation management, team collaboration, and advanced features.
+
+## Features
+
+- **Real-time sync** - Changes appear instantly in your app
+- **Web editor** - Manage translations from your browser
+- **Version history** - Track changes with undo/redo
+- **Team collaboration** - Work together with role-based permissions
+- **Unlimited languages** - No limits on language count
+
+## Getting Started
+
+1. Sign up at [usevern.dev](https://usevern.dev)
+2. Create a new project
+3. Get your API key
+4. Configure in your app
+
+## Configuration
+
+```tsx
+import { VernProvider } from 'vern';
+
+const config = {
+  apiKey: process.env.VERN_API_KEY,
+  projectId: 'your-project-id',
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <VernProvider config={config}>
+      {children}
+    </VernProvider>
+  );
+}
+```
+
+## Pricing
+
+See our [pricing page](/pricing) for details on plans and features.
+
