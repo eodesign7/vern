@@ -1,0 +1,15 @@
+{
+  "name": "vern-monorepo",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev:web": "pnpm --filter web dev",
+    "build:sdk": "pnpm --filter vern-sdk build",
+    "dev": "concurrently \"pnpm dev:web\" \"pnpm --filter vern-sdk build --watch\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "pnpm": "^8.15.0"
+  }
+}
+
