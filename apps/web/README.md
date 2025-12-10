@@ -1,24 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VERN Language SDK - Landing Page
+
+This is the landing page for VERN Language SDK, built with Next.js 15, React 19, and TypeScript.
+
+## Quick Setup
+
+Get started with VERN Language SDK in minutes.
+
+### 1. Install the package
+
+```bash
+pnpm add vern-sdk
+```
+
+### 2. Wrap your app with LangProvider
+
+```tsx
+import { LangProvider } from 'vern-sdk';
+
+export default function RootLayout({ children }) {
+  return (
+    <html>
+      <body>
+        <LangProvider>{children}</LangProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+### 3. Use the hook in your components
+
+```tsx
+import { useLang } from 'vern-sdk';
+
+export default function MyComponent() {
+  const { lang, setLang, t } = useLang();
+  
+  return (
+    <div>
+      <p>{t('hello')}</p>
+      <button onClick={() => setLang('sk')}>SK</button>
+    </div>
+  );
+}
+```
 
 ## Getting Started
 
 First, run the development server:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
 pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Multi-language support**: EN, DE, ES, SK
+- **Automatic unit/currency detection**: Imperial (lb, USD) for EN, Metric (kg, EUR) for others
+- **Cookie-based persistence**: Your preferences are remembered
+- **Type-safe**: Full TypeScript support
+- **Lightweight**: Zero runtime overhead
 
 ## Learn More
 
@@ -26,8 +69,6 @@ To learn more about Next.js, take a look at the following resources:
 
 - [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
 - [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
 ## Deploy on Vercel
 

@@ -10,16 +10,15 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { motion } from "framer-motion";
 import {
-  Globe,
-  Zap,
-  Shield,
-  Code,
-  ArrowRight,
-  Github,
-  Rocket,
-} from "lucide-react";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { motion } from "framer-motion";
+import { Globe, Zap, Shield, Code, ArrowRight, Github } from "lucide-react";
 
 const languages = [
   { code: "en" as const, label: "EN" },
@@ -32,24 +31,25 @@ function LangSwitcher() {
   const { lang, setLang } = useLang();
 
   return (
-    <div className="flex gap-1 p-1 bg-neutral-100/80 dark:bg-neutral-900/50 border border-neutral-200/50 dark:border-neutral-800/50 rounded-[2px] backdrop-blur-md">
-      {languages.map((l) => (
-        <button
-          key={l.code}
-          onClick={() => setLang(l.code)}
-          className={`
-            px-4 py-2 text-sm font-medium transition-all duration-200
-            ${
-              lang === l.code
-                ? "bg-neutral-950 dark:bg-neutral-50 text-neutral-50 dark:text-neutral-950 rounded-[1px] shadow-sm"
-                : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-neutral-50 hover:bg-neutral-200/50 dark:hover:bg-neutral-800/50"
-            }
-          `}
-        >
-          {l.label}
-        </button>
-      ))}
-    </div>
+    <Select
+      value={lang}
+      onValueChange={(value: string) => setLang(value as typeof lang)}
+    >
+      <SelectTrigger className="w-[80px] h-9 bg-neutral-100/80 dark:bg-neutral-900/50 border-neutral-200/50 dark:border-neutral-800/50 rounded-[2px] backdrop-blur-md text-sm">
+        <SelectValue placeholder={lang.toUpperCase()} />
+      </SelectTrigger>
+      <SelectContent className="bg-neutral-50/95 dark:bg-neutral-900/95 backdrop-blur-md border-neutral-200/50 dark:border-neutral-800/50 rounded-[2px]">
+        {languages.map((l) => (
+          <SelectItem
+            key={l.code}
+            value={l.code}
+            className="rounded-[2px] focus:bg-neutral-100 dark:focus:bg-neutral-800 cursor-pointer"
+          >
+            {l.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }
 
@@ -147,7 +147,7 @@ export default function Home() {
                 <span className="text-neutral-500 dark:text-neutral-500">
                   ${" "}
                 </span>
-                <span className="text-neutral-950 dark:text-neutral-50">
+                <span className="text-neutral-950 dark:text-neutral-50 shimmer">
                   pnpm add vern-sdk
                 </span>
               </div>
@@ -274,100 +274,6 @@ export default function Home() {
                 </div>
               </CardContent>
             </Card>
-          </motion.div>
-        </section>
-
-        {/* Quick Setup Section */}
-        <section className="container mx-auto px-6 py-24">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="max-w-4xl mx-auto"
-          >
-            <div className="text-center mb-12">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-[2px] border border-neutral-200/50 dark:border-neutral-800/50 bg-neutral-100/80 dark:bg-neutral-800/80 backdrop-blur-md mb-6">
-                <Rocket className="h-8 w-8 text-neutral-950 dark:text-neutral-50" />
-              </div>
-              <h2 className="text-4xl font-bold mb-4 text-neutral-950 dark:text-neutral-50">
-                Quick Setup
-              </h2>
-              <p className="text-neutral-600 dark:text-neutral-400 text-lg">
-                Get started in minutes with VERN Language SDK
-              </p>
-            </div>
-
-            <div className="space-y-6">
-              <Card className="bg-neutral-50/80 dark:bg-neutral-900/80 border-neutral-200/50 dark:border-neutral-800/50 rounded-[2px] backdrop-blur-md">
-                <CardHeader>
-                  <CardTitle className="text-xl text-neutral-950 dark:text-neutral-50">
-                    1. Install the package
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="bg-neutral-100/80 dark:bg-neutral-800/80 border border-neutral-200/50 dark:border-neutral-800/50 rounded-[2px] px-4 py-3 font-mono text-sm backdrop-blur-sm">
-                    <span className="text-neutral-500 dark:text-neutral-500">
-                      ${" "}
-                    </span>
-                    <span className="text-neutral-950 dark:text-neutral-50">
-                      pnpm add vern-sdk
-                    </span>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-neutral-50/80 dark:bg-neutral-900/80 border-neutral-200/50 dark:border-neutral-800/50 rounded-[2px] backdrop-blur-md">
-                <CardHeader>
-                  <CardTitle className="text-xl text-neutral-950 dark:text-neutral-50">
-                    2. Wrap your app with LangProvider
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="bg-neutral-100/80 dark:bg-neutral-800/80 border border-neutral-200/50 dark:border-neutral-800/50 rounded-[2px] px-4 py-3 font-mono text-sm backdrop-blur-sm overflow-x-auto">
-                    <pre className="text-neutral-950 dark:text-neutral-50 text-xs">
-                      <code>{`import { LangProvider } from 'vern-sdk';
-
-export default function RootLayout({ children }) {
-  return (
-    <html>
-      <body>
-        <LangProvider>{children}</LangProvider>
-      </body>
-    </html>
-  );
-}`}</code>
-                    </pre>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-neutral-50/80 dark:bg-neutral-900/80 border-neutral-200/50 dark:border-neutral-800/50 rounded-[2px] backdrop-blur-md">
-                <CardHeader>
-                  <CardTitle className="text-xl text-neutral-950 dark:text-neutral-50">
-                    3. Use the hook in your components
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="bg-neutral-100/80 dark:bg-neutral-800/80 border border-neutral-200/50 dark:border-neutral-800/50 rounded-[2px] px-4 py-3 font-mono text-sm backdrop-blur-sm overflow-x-auto">
-                    <pre className="text-neutral-950 dark:text-neutral-50 text-xs">
-                      <code>{`import { useLang } from 'vern-sdk';
-
-export default function MyComponent() {
-  const { lang, setLang, t } = useLang();
-  
-  return (
-    <div>
-      <p>{t('hello')}</p>
-      <button onClick={() => setLang('sk')}>SK</button>
-    </div>
-  );
-}`}</code>
-                    </pre>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
           </motion.div>
         </section>
 
